@@ -52,7 +52,7 @@ classDiagram
     class Tests {
         +main(args : String[]) void
     }
-    LockerRoom "1" o-- "0..*" Locker : holds
+    LockerRoom "1" *-- "0..*" Locker : holds
     Locker "1" --> "0..1" Student : owner
     Main ..> LockerRoom : uses
     Main ..> Student : creates

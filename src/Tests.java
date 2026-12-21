@@ -3,8 +3,8 @@ public class Tests {
     private static int passed = 0;
 
     public static void main(String[] args) {
-        System.out.printf("%-3s| %-22s| %-38s| %-38s| %s%n", "#", "Input", "Expected", "Actual", "Result");
-        System.out.println("-".repeat(115));
+        System.out.printf("%-3s| %-22s| %-48s| %-48s| %s%n", "#", "Input", "Expected", "Actual", "Result");
+        System.out.println("-".repeat(135));
 
         check("", "put Aliya 15", "Aliya -> locker 2 (20 l)");
         check("", "put Aliya 20", "Aliya -> locker 2 (20 l)");
@@ -33,8 +33,11 @@ public class Tests {
         checkLastLine("put S1 15; put S2 20; put S3 5; put S4 40; put S5 45; put S6 50;"
                 + " take S2; take S5; put S7 40; put S8 15", "report",
                 "Occupied volume: 180 l (bags 115 l, empty 65 l)");
+        checkLastLine("put S1 15; put S2 35; put S3 15; put S4 30; put S5 15; put S6 15;"
+                + " take S2; take S5; put S7 40; put S8 15", "report",
+                "Occupied volume: 200 l (bags 115 l, empty 85 l)");
 
-        System.out.println("-".repeat(115));
+        System.out.println("-".repeat(135));
         System.out.println("Passed: " + passed + " of " + number);
     }
 
@@ -84,7 +87,7 @@ public class Tests {
         if (ok) {
             passed++;
         }
-        System.out.printf("%-3d| %-22s| %-38s| %-38s| %s%n", number, input, expected, actual, ok ? "PASS" : "FAIL");
+        System.out.printf("%-3d| %-22s| %-48s| %-48s| %s%n", number, input, expected, actual, ok ? "PASS" : "FAIL");
         if (!before.isEmpty()) {
             System.out.println("   |   after: " + before);
         }
